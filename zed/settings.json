@@ -29,6 +29,7 @@
     "mute_on_join": true
   },
   "edit_predictions": {
+    "provider": "zed",
     "open_ai_compatible_api": {
       "model": ""
     },
@@ -64,12 +65,14 @@
   "cli_default_open_behavior": "new_window",
   "disable_ai": false,
   "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
     "default_model": {
       "provider": "openai",
       "model": "gpt-5-mini",
       "enable_thinking": false
     },
-    "sidebar_side": "right",
     "favorite_models": [],
     "model_parameters": [],
   },
@@ -80,7 +83,7 @@
     },
     "claude-acp": {
       "default_config_options": {
-        "model": "sonnet",
+        "model": "opus",
         "mode": "plan"
       },
       "type": "registry",
