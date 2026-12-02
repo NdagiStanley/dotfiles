@@ -24,7 +24,7 @@ sudo scutil --set ComputerName "abacus"
 sudo scutil --set HostName "silicon_savannah"
 sudo scutil --set LocalHostName "0x008080"
 
-# Set highlight color to the nearest websafe teal from #008080 (#009999)
+# Set highlight color to the nearest websafe teal from #008080 (#009999)*
 defaults write NSGlobalDomain AppleHighlightColor -string "0.000000 0.600000 0.600000"
 
 # Always show scrollbars
@@ -40,7 +40,7 @@ defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
 # Disable automatic termination of inactive apps
 defaults write NSGlobalDomain NSDisableAutomaticTermination -bool true
 
-# Set Help Viewer windows to non-floating mode
+# Set Help Viewer windows to non-floating mode*
 defaults write com.apple.helpviewer DevMode -bool true
 
 # Disable automatic capitalization as it's annoying when typing code
@@ -62,17 +62,17 @@ defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 # SSD-specific tweaks                                                         #
 ###############################################################################
 
-# Disable hibernation (speeds up entering sleep mode)
+# Disable hibernation (speeds up entering sleep mode)*
 sudo pmset -a hibernatemode 0
 
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
 ###############################################################################
 
-# Set to `false` to disable "natural" (macOS-style) scrolling and set it to Windows-style
+# Set to `false` to disable "natural" (macOS-style) scrolling and set it to Windows-style*
 defaults write NSGlobalDomain com.apple.swipescrolldirection -bool true
 
-# Increase sound quality for Bluetooth headphones/headsets
+# Increase sound quality for Bluetooth headphones/headsets*
 defaults write com.apple.BluetoothAudioAgent "Apple Bitpool Min (editable)" -int 40
 
 # Set language and text formats
@@ -105,7 +105,7 @@ defaults write -g CGFontRenderingFontSmoothingDisabled -bool NO
 # Finder: allow quitting via ⌘ + Q; doing so will also hide desktop icons
 defaults write com.apple.finder QuitMenuItem -bool true
 
-# Finder: disable window animations and Get Info animations
+# Finder: disable window animations and Get Info animations*
 defaults write com.apple.finder DisableAllAnimations -bool true
 
 # Set Home as the default location for new Finder windows
@@ -122,7 +122,7 @@ defaults write com.apple.finder ShowStatusBar -bool true
 # Finder: show path bar
 defaults write com.apple.finder ShowPathbar -bool true
 
-# Display full POSIX path as Finder window title
+# Display full POSIX path as Finder window title*
 defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
 
 # Keep folders on top when sorting by name
@@ -131,43 +131,43 @@ defaults write com.apple.finder _FXSortFoldersFirst -bool true
 # When performing a search, search the current folder by default
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 
-# Disable the warning when changing a file extension
+# Disable the warning when changing a file extension*
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 
-# Enable spring loading for directories
+# Enable spring loading for directories*
 defaults write NSGlobalDomain com.apple.springing.enabled -bool true
 
-# Remove the spring loading delay for directories
+# Remove the spring loading delay for directories*
 defaults write NSGlobalDomain com.apple.springing.delay -float 0
 
 # Avoid creating .DS_Store files on network or USB volumes
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 
-# Automatically open a new Finder window when a volume is mounted
+# Automatically open a new Finder window when a volume is mounted*
 defaults write com.apple.frameworks.diskimages auto-open-ro-root -bool true
 defaults write com.apple.frameworks.diskimages auto-open-rw-root -bool true
 defaults write com.apple.finder OpenWindowForNewRemovableDisk -bool true
 
-# Show item info near icons on the desktop and in other icon views
+# Show item info near icons on the desktop and in other icon views*
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
 # /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
 
-# Show item info to the right of the icons on the desktop
+# Show item info to the right of the icons on the desktop*
 /usr/libexec/PlistBuddy -c "Set DesktopViewSettings:IconViewSettings:labelOnBottom false" ~/Library/Preferences/com.apple.finder.plist
 
-# Enable snap-to-grid for icons on the desktop and in other icon views
+# Enable snap-to-grid for icons on the desktop and in other icon views*
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
 
-# Increase grid spacing for icons on the desktop and in other icon views
+# Increase grid spacing for icons on the desktop and in other icon views*
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:gridSpacing 100" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:gridSpacing 100" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:gridSpacing 100" ~/Library/Preferences/com.apple.finder.plist
 
-# Increase the size of icons on the desktop and in other icon views
+# Increase the size of icons on the desktop and in other icon views*
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:iconSize 80" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :FK_StandardViewSettings:IconViewSettings:iconSize 80" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:iconSize 80" ~/Library/Preferences/com.apple.finder.plist
@@ -176,7 +176,7 @@ defaults write com.apple.finder OpenWindowForNewRemovableDisk -bool true
 # Four-letter codes for the other view modes: `icnv`, `clmv`, `Flwv`
 defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 
-# Disable the warning before emptying the Trash
+# Disable the warning before emptying the Trash*
 defaults write com.apple.finder WarnOnEmptyTrash -bool false
 
 
@@ -229,8 +229,8 @@ defaults write com.apple.dock showhidden -bool true
 # 10: Put display to sleep
 # 11: Launchpad
 # 12: Notification Center
-# Top left screen corner → Launchpad
-defaults write com.apple.dock wvous-tl-corner -int 11
+# Top left screen corner → Desktop
+defaults write com.apple.dock wvous-tl-corner -int 4
 defaults write com.apple.dock wvous-tl-modifier -int 0
 # Top right screen corner → Notification Center
 defaults write com.apple.dock wvous-tr-corner -int 12
@@ -270,11 +270,11 @@ defaults write com.apple.ActivityMonitor SortDirection -int 0
 # Brave Browser & Brave Beta                                                  #
 ###############################################################################
 
-# Use the system-native print preview dialog
+# Use the system-native print preview dialog*
 defaults write com.brave.Browser DisablePrintPreview -bool true
 defaults write com.brave.Browser.beta DisablePrintPreview -bool true
 
-# Expand the print dialog by default
+# Expand the print dialog by default*
 defaults write com.brave.Browser PMPrintingExpandedStateForPrint2 -bool true
 defaults write com.brave.Browser.beta PMPrintingExpandedStateForPrint2 -bool true
 

@@ -23,6 +23,27 @@ Every project that uses AI agents should have an `AGENTS.md` at the repo root. I
 
 ---
 
+## Development Workflow & Planning
+
+Always adhere to the following workflow across all projects:
+1. **Planning First**: Always propose a detailed implementation plan and obtain user approval before executing code changes.
+2. **Test Before Commit**: Allow the user to test and verify changes locally before making any git commits.
+3. **Commit on Explicit Approval**: Only commit changes (using `czg`) when the user explicitly confirms they are ready.
+
+---
+
+## Typography & Web Best Practices
+
+- **Root `rem` Scale**: Use `rem` over `px` so text and layout elements scale proportionally with browser accessibility font settings:
+  - `1rem` (16px) for standard body copy
+  - `2rem` (32px) for `h2`, section headers, and SVG icons
+  - `3rem` (48px) for standard `h1` primary headings (with optical multipliers for display script fonts)
+- **Heading Hierarchy**: Enforce a strict semantic outline (`h1` -> `h2` -> `h3`) without skipping levels.
+- **Text Wrapping**: Apply `text-wrap: balance` on headlines and `text-wrap: pretty` on body paragraphs.
+- **Overlay & Modal Isolation**: Wrap floating modals, drawers, and command palettes in root-level stacking contexts (e.g. `<Teleport to="body">`) to prevent parent clipping.
+
+---
+
 ## Committing with czg
 
 Always use `czg` for git commits — never `git commit` directly. The global czg config is at `~/.czrc`.

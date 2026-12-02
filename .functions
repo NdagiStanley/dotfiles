@@ -154,22 +154,22 @@ path_audit() {
 }
 
 # Prints out dev_info function definition. Helpful with the install/ uninstall scripts
-alias dev_install="sed -n '159,256p' ~/dotfiles/.functions"
+alias dev_install="sed -n '159,260p' ~/dotfiles/.functions"
 
 dev_info() {
-  printf "\n\033[1;34m=== DEVELOPMENT ENVIRONMENT DASHBOARD ===\033[0m\n"
+  printf "\033[1;34m=========================== DEVELOPMENT ENVIRONMENT DASHBOARD ===========================\033[0m\n"
 
   # 1. PYTHON (Pyenv & Pipx)
   # https://github.com/pyenv/pyenv?tab=readme-ov-file#macos
   # brew install pyenv
   if command -v pyenv >/dev/null; then
     printf "\n\033[1;33m[PYTHON]\033[0m\n"
-    echo "  Version:  $(pyenv version --bare | tr '\n' ' ')"
+    echo "  Version:  $(python3 -V | tr '\n' ' ')"
     echo "  Location: $(which python3)"
     echo "  Cheats:   pyenv install -l | pyenv install <version> | pyenv (global|local) <version>"
   fi
 
-  # https://pipx.pypa.io/stable/installation/#installing-pipx
+  # https://pipx.pypa.io/stable/how-to/install-pipx.html#install-per-os
   # brew install pipx
   # pipx ensurepath
   # sudo pipx ensurepath --global
@@ -231,16 +231,19 @@ dev_info() {
   # 6. JAVA
   # https://www.oracle.com/java/technologies/downloads
   # Uninstall: sudo rm -rf $JAVA_HOME
-  if [ -n "$JAVA_HOME" ]; then
+  # NOTE: /usr/bin/java is a stub that honours $JAVA_HOME, falling back to
+  # /usr/libexec/java_home. So `java` working does NOT prove $JAVA_HOME is valid —
+  # but Maven/Gradle read $JAVA_HOME directly, so a stale value is checked here.
+  if [ -n "$JAVA_HOME" ] && [ ! -x "$JAVA_HOME/bin/java" ]; then
     printf "\n\033[1;33m[JAVA]\033[0m\n"
-    if command -v java >/dev/null; then
-      echo "  You've set \$JAVA_HOME but not installed java. Install java OR"
-      echo "  Run 'nojava' to unset OR open another terminal window"
-    else
-      echo "  $(if [ -n "$JAVA_HOME" ]; then echo "JAVA_HOME: $JAVA_HOME"; fi)"
-      echo "  Version:  $(java --version | head -n 1)"
-      echo "  Switch:   java21 | java25 | javalts | java --version | head -n 1 | awk '{print \$3}'"
-    fi
+    printf "  \033[1;31mStale \$JAVA_HOME\033[0m — no JDK at: %s\n" "$JAVA_HOME"
+    echo "  Build tools (maven/gradle) will fail. Fix with javalts | java21 | java25 | java26"
+    echo "  OR run 'nojava' to unset OR open another terminal window"
+  elif command -v java >/dev/null && java --version >/dev/null 2>&1; then
+    printf "\n\033[1;33m[JAVA]\033[0m\n"
+    echo "  JAVA_HOME:${JAVA_HOME:-(unset, defaulting to $(/usr/libexec/java_home 2>/dev/null))}"
+    echo "  Version:  $(java --version | head -n 1)"
+    echo "  Switch:   javalts | java21 | java25 | java26 | nojava"
   fi
 
   # 7. ZIG
@@ -253,7 +256,7 @@ dev_info() {
     echo "            zig init | zig build | zig run | zig build run | zig fmt"
   fi
 
-  printf "\n\033[1;34m=========================================\033[0m\n"
+  printf "\n\033[1;34m=========================================================================================\033[0m\n"
 }
 
 appid() {

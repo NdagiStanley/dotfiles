@@ -155,3 +155,6 @@ alias ips="ifconfig -a | grep -o 'inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[
 # CZ
 alias czc="cz -n cz_gitmoji c"
 alias czcc="cz c && ggpush && notify"
+
+# Claude Code session sync (two-way with Proton Drive)
+alias csync="~/dotfiles/claude/sync-sessions.sh && tail -3 ~/.claude/sync-sessions.log"

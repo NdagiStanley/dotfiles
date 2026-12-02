@@ -113,5 +113,6 @@
   "git.autofetch": true,
   "git.confirmSync": false,
   "terminal.integrated.fontSize": 13,
-  "python.languageServer": "Default"
+  "python.languageServer": "Default",
+  "security.promptForLocalFileProtocolHandling": false
 }

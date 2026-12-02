@@ -102,3 +102,4 @@ mode = "dismissed"
 play_notification_sound = true
 
 [accessibility]
+accessibility_verbosity = "concise"
