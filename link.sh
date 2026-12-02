@@ -32,7 +32,6 @@ function __cz__() {
 function __claude__() {
     mkdir -p "$HOME/.claude/skills"
     ln -sfv "$(pwd)/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
-    ln -sfv "$(pwd)/claude/settings.json" "$HOME/.claude/settings.json"
     ln -sfv "$(pwd)/claude/mcp.json" "$HOME/.claude/mcp.json"
     # -n: replace an existing link instead of nesting a new one inside the dir
     ln -sfnv "$(pwd)/claude/skills/suggest-commit" "$HOME/.claude/skills/suggest-commit"
