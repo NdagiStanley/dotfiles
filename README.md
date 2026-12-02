@@ -280,6 +280,10 @@ Once in a while I run:
 
     _to clean **.Trashes**, **.DS_Store** among others, plus **docker system prune**_
 
+- `csync`
+
+    _to sync AI tool context (Claude, Gemini, Codex). Setup and restore notes are in a private `AGENTS-SYNC.md`, kept outside this repo_
+
 ### IDEs
 
 ```sh
