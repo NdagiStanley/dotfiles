@@ -47,11 +47,7 @@ First, install Xcode Command Line Tools from the App Store:
 xcode-select --install
 ```
 
-, and agree to the license by opening Xcode.app or running:
-
-```sh
-sudo xcodebuild -license
-```
+In App store, if you install "Xcode.app", you'll be prompted to agree to the license by opening Xcode.app and accepting license terms.
 
 **HINT**: <i>Since this app is huge, you can transfer Xcode from a similar macOS machine via AirPlay to fast track this OR downloading Xcode from <http://developer.apple.com/download/all/></i>
 
@@ -107,6 +103,8 @@ source install.sh homebrew
 - There are [other prescribed solutions](https://gist.github.com/daopk/0a95772d582cafb202142ff7871da2fc).</i>
 
 Install basic brew packages and oh-my-zsh.
+
+> Note: if you are setting up another user, brew will be already installed. Therefore run `` and `source install.sh zsh` instead of `source setup.sh basic`. Proceed with "Press **Enter** ..."
 
 ```sh
 source setup.sh basic

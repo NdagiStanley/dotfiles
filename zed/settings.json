@@ -71,6 +71,11 @@
   "cli_default_open_behavior": "new_window",
   "disable_ai": false,
   "agent": {
+    "commit_message_model": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "enable_thinking": false
+    },
     "threads_sidebar": {
       "position": "right"
     },

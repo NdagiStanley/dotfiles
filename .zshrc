@@ -178,8 +178,22 @@ fi
 # Added by Antigravity
 export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
+# Added by Antigravity IDE
+export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
+
 # Vite+ bin (https://viteplus.dev)
 . "$HOME/.vite-plus/env"
 
-# Added by Antigravity IDE
-export PATH="/Users/stanmd/.antigravity-ide/antigravity-ide/bin:$PATH"
+# Create an alias for the `brew` command, if current user is not the owner of
+# the Homebrew installation.
+#
+# Adapted from:
+# https://dev.to/cerico/using-brew-in-a-multi-user-system-2lnl
+# https://web.archive.org/web/20261209012250/https://dev.to/cerico/using-brew-in-a-multi-user-system-2lnl
+unalias brew 2>/dev/null
+brewser=$(stat -f "%Su" $(which brew))
+if [[ "$brewser" != "$(whoami)" ]]; then
+  alias brew='sudo -Hu "'$brewser'" brew'
+  echo 'You may be prompted for password by `sudo` to run `brew` command'
+fi
+unset brewser
